@@ -1,0 +1,26 @@
+name: abdfaith_automate
+description: "تطبيق أتمتة واتساب وتيليجرام أولاً لغير المطوّرين وأصحاب الأعمال الصغيرة — واجهة عربية أولاً (RTL) للقوالب العشرة والتكاملات الخمسة في Abdfaith Automate. / WhatsApp / Telegram-first visual automation for non-developers and small businesses — Arabic-first (RTL) mobile client for the 10 templates and 5 integrations of Abdfaith Automate."
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  http: ^1.2.0
+  shared_preferences: ^2.2.0
+  flutter_secure_storage: ^9.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+
