@@ -1,0 +1,58 @@
+{
+  "category": "marketing",
+  "description_ar": "في الوقت المجدول، أرسل نص المنشور إلى قناة تيليجرام، وسجّله في جدول المحتوى، وأرسل نسخة إلى البريد.",
+  "description_en": "At the scheduled time, send the post text to a Telegram channel, log it in the content sheet, and email a copy.",
+  "id": "social-post-scheduler",
+  "integrations": [
+    "telegram",
+    "sheets",
+    "gmail"
+  ],
+  "name_ar": "جدولة منشورات اجتماعية",
+  "name_en": "Social post scheduler",
+  "steps": [
+    {
+      "action": "send_message",
+      "id": "step-1",
+      "integration": "telegram",
+      "label_ar": "نشر المنشور في قناة تيليجرام",
+      "label_en": "Publish the post to the Telegram channel",
+      "message_ar": "{{postText}}",
+      "message_en": "{{postText}}"
+    },
+    {
+      "action": "append_row",
+      "id": "step-2",
+      "integration": "sheets",
+      "label_ar": "تسجيل المنشور في جدول المحتوى",
+      "label_en": "Log the post in the content sheet",
+      "params": {
+        "columns": [
+          "postText",
+          "source"
+        ],
+        "sheet": "Content"
+      }
+    },
+    {
+      "action": "send_email",
+      "id": "step-3",
+      "integration": "gmail",
+      "label_ar": "إرسال نسخة المنشور إلى البريد",
+      "label_en": "Email a copy of the post",
+      "message_ar": "تم نشر المنشور التالي:\n\n{{postText}}",
+      "message_en": "The following post was published:\n\n{{postText}}",
+      "subject_ar": "منشور مجدول — {{source}}",
+      "subject_en": "Scheduled post — {{source}}",
+      "params": {
+        "to": "{{notifyEmail}}"
+      }
+    }
+  ],
+  "trigger": {
+    "description_ar": "في الوقت المجدول لكل منشور",
+    "description_en": "At the scheduled time for each post",
+    "schedule": "as scheduled per post",
+    "type": "scheduled_time"
+  }
+}

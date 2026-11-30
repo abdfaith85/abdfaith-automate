@@ -1,0 +1,54 @@
+{
+  "category": "finance",
+  "description_ar": "كل يوم الساعة 09:00، اجلب آخر المدفوعات من Stripe وأرسل ملخص المبيعات إلى تيليجرام والبريد.",
+  "description_en": "Every day at 09:00, fetch the latest payments from Stripe and send a sales summary to Telegram and email.",
+  "id": "daily-sales-report",
+  "integrations": [
+    "stripe",
+    "telegram",
+    "gmail"
+  ],
+  "name_ar": "تقرير المبيعات اليومي",
+  "name_en": "Daily sales report",
+  "steps": [
+    {
+      "action": "get_recent_payments",
+      "id": "step-1",
+      "integration": "stripe",
+      "label_ar": "جلب آخر المدفوعات من Stripe",
+      "label_en": "Fetch recent payments from Stripe",
+      "params": {
+        "limit": 5
+      }
+    },
+    {
+      "action": "send_message",
+      "id": "step-2",
+      "integration": "telegram",
+      "label_ar": "إرسال ملخص المبيعات إلى تيليجرام",
+      "label_en": "Send the sales summary to Telegram",
+      "message_ar": "تقرير المبيعات اليومي 📊\nالطلبات: {{orderId}}\nآخر دفعة: {{amount}} {{currency}}\nالمصدر: {{source}}",
+      "message_en": "Daily sales report 📊\nOrders: {{orderId}}\nLatest payment: {{amount}} {{currency}}\nSource: {{source}}"
+    },
+    {
+      "action": "send_email",
+      "id": "step-3",
+      "integration": "gmail",
+      "label_ar": "إرسال تقرير المبيعات بالبريد",
+      "label_en": "Email the sales report",
+      "message_ar": "تقرير المبيعات اليومي\n\nآخر دفعة: {{amount}} {{currency}}\nالمصدر: {{source}}",
+      "message_en": "Daily sales report\n\nLatest payment: {{amount}} {{currency}}\nSource: {{source}}",
+      "subject_ar": "تقرير المبيعات اليومي 📊",
+      "subject_en": "Daily sales report 📊",
+      "params": {
+        "to": "{{notifyEmail}}"
+      }
+    }
+  ],
+  "trigger": {
+    "description_ar": "كل يوم الساعة 09:00",
+    "description_en": "Every day at 09:00",
+    "schedule": "09:00 daily",
+    "type": "scheduled_time"
+  }
+}

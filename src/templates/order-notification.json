@@ -1,0 +1,59 @@
+{
+  "category": "sales",
+  "description_ar": "عند وصول طلب جديد، أكّد للعميل عبر واتساب، وسجّل الطلب، وأرسل نسخة إلى بريد المتجر.",
+  "description_en": "When a new order arrives, confirm it to the customer on WhatsApp, log the order, and email a copy to the shop.",
+  "id": "order-notification",
+  "integrations": [
+    "whatsapp",
+    "sheets",
+    "gmail"
+  ],
+  "name_ar": "إشعار طلب جديد",
+  "name_en": "Order notification",
+  "steps": [
+    {
+      "action": "send_message",
+      "id": "step-1",
+      "integration": "whatsapp",
+      "label_ar": "تأكيد الطلب للعميل",
+      "label_en": "Confirm the order to the customer",
+      "message_ar": "أهلاً {{name}}! تم استلام طلبك رقم {{orderId}} بقيمة {{amount}} {{currency}}. سنجهّزه ونرسله لك قريباً. شكراً لثقتك! 📦",
+      "message_en": "Hi {{name}}! Your order {{orderId}} for {{amount}} {{currency}} has been received. We will prepare and ship it soon. Thank you! 📦"
+    },
+    {
+      "action": "append_row",
+      "id": "step-2",
+      "integration": "sheets",
+      "label_ar": "تسجيل الطلب في جدول الطلبات",
+      "label_en": "Log the order in the orders sheet",
+      "params": {
+        "columns": [
+          "orderId",
+          "name",
+          "phone",
+          "amount"
+        ],
+        "sheet": "Orders"
+      }
+    },
+    {
+      "action": "send_email",
+      "id": "step-3",
+      "integration": "gmail",
+      "label_ar": "إرسال نسخة الطلب إلى بريد المتجر",
+      "label_en": "Email a copy of the order to the shop inbox",
+      "message_ar": "طلب جديد:\nالعميل: {{name}}\nالهاتف: {{phone}}\nالمبلغ: {{amount}} {{currency}}\nرقم الطلب: {{orderId}}",
+      "message_en": "New order:\nCustomer: {{name}}\nPhone: {{phone}}\nAmount: {{amount}} {{currency}}\nOrder ID: {{orderId}}",
+      "subject_ar": "طلب جديد رقم {{orderId}} — {{name}}",
+      "subject_en": "New order {{orderId}} — {{name}}",
+      "params": {
+        "to": "{{notifyEmail}}"
+      }
+    }
+  ],
+  "trigger": {
+    "description_ar": "عند إنشاء طلب جديد في المتجر",
+    "description_en": "When a new order is created in the shop",
+    "type": "new_order"
+  }
+}
