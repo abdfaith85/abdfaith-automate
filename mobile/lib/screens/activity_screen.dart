@@ -28,7 +28,7 @@ class ActivityScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ar = widget.arabic;
+    final ar = arabic;
     if (logs.isEmpty) {
       return Center(
         child: Padding(
@@ -103,4 +103,3 @@ class ActivityScreen extends StatelessWidget {
     );
   }
 }
-
